@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>这一期怎么剪</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:990px;padding:5vh 5vw;background:#f8f6f0;color:#2a2723;font:16px/1.6 system-ui}h1,h2{font-family:Georgia,"Songti SC",serif;line-height:1.2;letter-spacing:-.03em}h1{font-size:clamp(32px,5vw,50px);margin:14px 0}p,small{color:#736c62}button,select,input,textarea{font:inherit;padding:9px 14px;max-width:100%;border:1px solid #d9d5cd;background:#fffefa;color:inherit;border-radius:11px}button{cursor:pointer}button:hover,button.on{border-color:#b85632;background:#fbeadf}button.main{background:#af4d2f;color:white;border:none}nav,footer,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}nav{margin:24px 0 10px}nav button{font-size:14px;background:none;border:1px solid transparent;padding:8px 11px}article{border:1px solid #e2ded4;background:#fffdf9;border-radius:20px;padding:clamp(18px,3vw,36px);min-height:300px}h2{margin:5px 0 16px;font-size:29px}footer{justify-content:space-between;margin:20px 0}label{display:block;margin:16px 0}label select,label input,textarea{display:block;margin-top:6px;width:100%}button:disabled{opacity:.4}#tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(177px,1fr));gap:8px}audio,video{display:block;max-width:100%;max-height:270px;margin:10px 0}pre{white-space:pre-wrap;word-break:break-word}b{color:#a94a30}[hidden]{display:none!important}
+</style>
+<div class="row"><b>●　日常 A 版</b><small>本机选择 · 不上传素材</small></div>
+<h1>这一期，怎么剪？</h1><p>暖白墙、米白墨镜、米白方格、居中高亮。默认参考 09 的低频鼓点，跳过重复选样。</p>
+<div class="row"><button class="main" id="daily">沿用日常版，直接看清单</button><button id="again">从第一步挑</button></div><nav></nav>
+<article>
+<section><h2>先把话听顺</h2>原片、补录、演示、原声分开放。文字以实际录音为准，重说先标记，再回听选完整的一遍。
+<label>本期选题或素材文件夹<input id="topic" placeholder="例如 本周剪辑实测"></label>
+<label>发到哪里<select id="format"><option value="portrait">抖音竖版</option><option value="both">竖版和横版都要</option><option value="landscape">B 站横版</option></select></label>
+<label>本地口播试听或试看<input type="file" accept="video/*,audio/*" id="host"></label><video id="hostView" controls hidden></video></section>
+<section hidden><h2>确认字幕</h2><p>先对口播，再定样式。点一下看同一句话。</p><div style="text-align:center;padding:32px 4px;background:#f4f2e9;border-radius:12px;font-size:21px"><span id="sample">这句字幕要<b>放正中间</b></span></div>
+<label>字幕样式<select id="sub"><option value="highlight">关键词高亮</option><option value="plain">简洁</option><option value="strip">灰底白字</option><option value="magazine">杂志体</option></select></label></section>
+<section hidden><h2>听鼓点，再听人声</h2><p id="note">09 是风格参考。选自己的文件只记文件名，剪片时还要提供实际音频。</p>
+<div id="tracks"></div><label id="combo" hidden><input type="checkbox" id="mix" style="width:auto;display:inline"> 配示例口播听</label>
+<audio id="audio" controls hidden></audio>
+<label>另选本地配乐<input id="file" type="file" accept="audio/*"></label><div class="row"><button id="keep">沿用 09 方向</button><button id="none">这期不配乐</button></div><p id="picked"></p></section>
+<section hidden><h2>怎么定画面？</h2>
+<label>做法<select id="route"><option>沿用日常版</option><option>按句写分镜</option><option>参考视频</option><option>先给我几个短样</option></select></label>
+<label>画面效果<select id="effect"><option value="normal">纯口播和演示切换，不加顶栏</option><option value="steps">教程步骤，讲到才出现</option></select></label>
+<label>人物身后<select id="room"><option value="wall">暖白墙</option><option value="soft">虚化原房间</option><option value="original">保留房间</option></select></label>
+<label>参考片，可跳过<input id="ref" type="file" accept="video/*"></label><video id="example" controls hidden></video>
+<label>想借鉴哪儿？<textarea id="brief" rows="2" placeholder="例如 00:03 那一下切画面，后面别跟着晃"></textarea></label></section>
+<section hidden><h2>定下来再剪全片</h2><pre id="summary"></pre><p>下载选择单交给 Codex。它会先检查素材和音源，再剪、审片、导出两张封面和文案。页面不会自行调用模型、渲染或发布。</p><button class="main" id="save">下载本期选择单</button></section>
+</article><footer><button id="prev">上一步</button><small id="num"></small><button id="next">下一步 →</button></footer>
+<script>
+const bank=/*LOCAL*/[];
+const $=id=>document.getElementById(id),sections=[...document.querySelectorAll('section')],nav=document.querySelector('nav');
+let index=0,song=9,custom='',names=['亮面吉他','公路切音','低音起步','跳拍贝斯','快门碎拍','现场鼓花','失真车道','夜间键盘','低频脉冲','悬念落点'];
+function pick(){return {formats:$('format').value==='both'?['portrait','landscape']:[$('format').value],avatar:'sun',theme:'linen',room:$('room').value,subtitle:$('sub').value,candidate:song>0?String(song).padStart(2,'0')+' '+names[song-1]:null,noMusic:song===0,musicFile:song===-1?custom:null,offset:0,topic:$('topic').value,method:$('route').value,effect:$('effect').value,reference:$('ref').files[0]?.name||'',brief:$('brief').value}}
+function go(i){
+ document.querySelectorAll('video,audio').forEach(v=>v.pause());index=i;sections.forEach((s,n)=>{s.hidden=i!==n;nav.children[n].classList.toggle('on',i===n)})
+ $('prev').disabled=!i;$('next').hidden=i===4;$('num').innerText=(i+1)+' / 5'
+ let c=pick();$('summary').textContent=[c.topic||'本期素材',$('format').selectedOptions[0].text+' · '+$('sub').selectedOptions[0].text,c.candidate||c.musicFile||'无配乐',c.method+' · '+$('effect').selectedOptions[0].text,$('room').selectedOptions[0].text,c.reference,c.brief].filter(Boolean).join('\n')
+}
+;['素材与粗剪','字幕','配乐','效果与参考片','审片与导出'].forEach((t,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'  '+t;b.onclick=()=>go(i);nav.append(b)})
+function choose(i,play=true){song=i;let a=$('audio');a.pause();a.hidden=true;$('picked').textContent=pick().candidate||pick().musicFile||'无配乐';[...$('tracks').children].forEach((b,k)=>b.classList.toggle('on',k+1===song))
+ if(i>0&&bank.length){a.src=bank[i-1][$('mix').checked?1:0];a.hidden=false;if(play)a.play().catch(()=>{})}
+ if(i===-1){a.src=URL.createObjectURL($('file').files[0]);a.hidden=false;a.play().catch(()=>{})}}
+if(bank.length){$('combo').hidden=false;names.forEach((t,i)=>{let b=document.createElement('button');b.textContent=String(i+1).padStart(2,'0')+'  '+t;b.onclick=()=>choose(i+1);$('tracks').append(b)})}
+$('file').onchange=()=>{if($('file').files[0]){custom=$('file').files[0].name;choose(-1)}}
+$('keep').onclick=()=>choose(9,false);$('none').onclick=()=>choose(0);$('mix').onchange=()=>choose(song)
+$('sub').onchange=()=>{let s=$('sample');s.style.cssText=({strip:'background:#333;color:white;padding:5px 8px',magazine:'font-family:serif',plain:'font-weight:600',highlight:'font-weight:750'})[$('sub').value];s.firstElementChild.style.color=$('sub').value==='highlight'?'#b75123':'inherit'}
+for(const [f,v] of [['host','hostView'],['ref','example']])$(f).onchange=()=>{if($(f).files[0]){if(f==='ref')$('route').value='参考视频';$(v).src=URL.createObjectURL($(f).files[0]);$(v).hidden=false}}
+$('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1);$('again').onclick=()=>go(0);
+$('daily').onclick=()=>{for(const id of ['room','route','effect','sub','format'])$(id).selectedIndex=0;for(const id of ['file','ref','brief'])$(id).value='';$('example').hidden=true;$('sub').onchange();choose(9,false);go(4)}
+$('save').onclick=()=>{const a=document.createElement('a');a.download='jensen-choice.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(pick(),null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+choose(9,false);go(0)
+</script></html>

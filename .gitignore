@@ -1,0 +1,13 @@
+work/
+node_modules/
+outputs/
+.env*
+*.mov
+*.mp4
+*.m4a
+*.wav
+*.mp3
+*.ttf
+.DS_Store
+__pycache__/
+.agents/skills/jensen-edit/references/muzi/

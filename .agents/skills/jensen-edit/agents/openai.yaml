@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jensen 口播剪辑"
+  short_description: "帮我剪口播、遮好脸、对正字幕，再让我挑一首合适的歌"
+  default_prompt: "用 $jensen-edit 按我的口播风格剪辑这期素材，核对重说、字幕与原声，默认先做抖音竖屏，按需单排横屏。"

@@ -1,0 +1,20 @@
+{
+  "name": "jensen-hyperframes",
+  "private": true,
+  "scripts": {
+    "hf": "hyperframes",
+    "doctor": "hyperframes doctor",
+    "jensen:edit": "uv run --offline --python 3.14 --with opencv-python-headless --with numpy --with pillow python -B .agents/skills/jensen-edit/scripts/edit.py",
+    "jensen:draft": "python3 .agents/skills/jensen-edit/scripts/draft.py",
+    "jensen:center": "node .agents/skills/jensen-edit/scripts/center.cjs",
+    "jensen:audit": "python3 .agents/skills/jensen-edit/scripts/audit.py",
+    "jensen:choose": "python3 .agents/skills/jensen-edit/scripts/choose.py",
+    "muzi": "node scripts/muzi.cjs",
+    "jensen:release": "node .agents/skills/jensen-edit/scripts/release.cjs",
+    "transcribe:zh:mlx": "uv run --offline --python 3.12 --with mlx-whisper python .agents/skills/jensen-edit/scripts/transcribe.py"
+  },
+  "dependencies": {
+    "gsap": "3.15.0",
+    "hyperframes": "0.10.84"
+  }
+}
