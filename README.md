@@ -44,3 +44,12 @@
 </details>
 
 [看避坑清单](jensen-edit/SKILL.md) · [我的剪辑习惯](jensen-edit/我的习惯.md)
+
+<details>
+<summary>使用许可 · CC BY 4.0</summary>
+
+Jensen 的原创内容按 [知识共享署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/) 共享。转载或改编时请署名 Jensen，附上[项目链接](https://github.com/A-Pang/jensen-edit)和许可链接，有修改请注明。
+
+清单中纳入本许可的 16 条为第一节 6–7、第二节 7–9、第三节 14–17、第四节 9–11、第五节 9、第六节 5–6、第八节 3。其余 49 条原文不在本许可范围内。
+
+</details>
